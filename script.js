@@ -46,8 +46,6 @@ let isLoading = false;  // Prevents overlapping fetches if a button is clicked t
 // 4. Grab references to HTML elements we will update
 const tabsContainer = document.getElementById("tabs-container");
 const jokesGrid = document.getElementById("jokes-grid");
-const loadingState = document.getElementById("loading-state");
-const loadingText = document.getElementById("loading-text");
 const errorState = document.getElementById("error-state");
 const errorMessage = document.getElementById("error-message");
 const emptyState = document.getElementById("empty-state");
@@ -70,7 +68,7 @@ async function fetchJokes(batches = INITIAL_BATCHES) {
   if (isLoading) return;
   isLoading = true;
 
-  setLoadingUI(true, `Loading... (request 1 of ${batches})`);
+  setLoadingUI(true);
   hideErrorUI();
 
   const newlyFetched = [];
@@ -78,8 +76,6 @@ async function fetchJokes(batches = INITIAL_BATCHES) {
   try {
     // Make requests ONE AFTER THE OTHER (not all at once)
     for (let i = 1; i <= batches; i++) {
-      loadingText.textContent = `Loading... (request ${i} of ${batches})`;
-
       // Cancel the request if the server takes longer than 15 seconds
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -104,23 +100,20 @@ async function fetchJokes(batches = INITIAL_BATCHES) {
         throw new Error(data.message || "The JokeAPI returned an error.");
       }
 
-      // Add the jokes from this batch to our temporary array
+      // Merge each batch right away so jokes appear immediately without a loading box
       if (Array.isArray(data.jokes)) {
         newlyFetched.push(...data.jokes);
+        allJokes = removeDuplicates([...allJokes, ...data.jokes]);
+        renderTabs();
+        renderJokes(filterJokes(activeTab));
       }
     }
 
-    // Combine existing jokes with the new batch and remove any duplicate IDs
-    allJokes = removeDuplicates([...allJokes, ...newlyFetched]);
-
-    // Done loading — hide spinner before rendering so empty-state checks work accurately
+    // Done loading — re-render once more so empty-state checks run if a tab has 0 jokes
     isLoading = false;
     setLoadingUI(false);
-
-    // Refresh tab counts and display jokes for the currently active tab
     renderTabs();
-    const visibleJokes = filterJokes(activeTab);
-    renderJokes(visibleJokes);
+    renderJokes(filterJokes(activeTab));
   } catch (error) {
     console.error("Failed to fetch jokes:", error);
 
@@ -324,15 +317,11 @@ function switchTab(tabKey) {
 }
 
 /**
- * Toggles the loading spinner and disables load buttons while fetching.
+ * Disables load buttons while fetching so clicks don't overlap.
  */
-function setLoadingUI(loading, message = "Loading...") {
+function setLoadingUI(loading) {
   if (loading) {
-    loadingText.textContent = message;
-    loadingState.classList.remove("hidden");
     emptyState.classList.add("hidden");
-  } else {
-    loadingState.classList.add("hidden");
   }
 
   loadMoreHeaderBtn.disabled = loading;
