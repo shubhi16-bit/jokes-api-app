@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jokes</title>
+  <!-- Hand-lettered comic fonts matching classic newspaper cartoon style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Comic+Neue:ital,wght@0,400;0,700;1,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Simple Top Heading -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="site-title">Jokes</h1>
+      <button id="load-more-header-btn" class="btn btn-secondary" type="button">
+        Load more jokes
+      </button>
+    </div>
+  </header>
+
+  <!-- Sticky Category Navbar (populated by renderTabs() in script.js) -->
+  <nav class="category-nav" aria-label="Joke categories">
+    <div class="container">
+      <div id="tabs-container" class="tabs-scroll" role="tablist">
+        <!-- Tab buttons are generated dynamically by JavaScript -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="container main-content">
+    <!-- Loading State -->
+    <section id="loading-state" class="status-box hidden" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text" class="status-title">Loading...</p>
+    </section>
+
+    <!-- Error State -->
+    <section id="error-state" class="status-box status-error hidden" role="alert">
+      <h2 class="status-title">Something went wrong</h2>
+      <p id="error-message" class="status-subtext">
+        We couldn't load jokes right now. Please try again.
+      </p>
+      <button id="retry-btn" class="btn btn-primary" type="button">Try again</button>
+    </section>
+
+    <!-- Empty Category State -->
+    <section id="empty-state" class="status-box hidden" aria-live="polite">
+      <h2 class="status-title">No jokes in this category yet</h2>
+      <p class="status-subtext">
+        Fetch another batch to look for more jokes in this category.
+      </p>
+      <button id="load-more-empty-btn" class="btn btn-primary" type="button">
+        Load more jokes
+      </button>
+    </section>
+
+    <!-- Joke Cards Grid (populated by renderJokes() in script.js) -->
+    <section id="jokes-grid" class="jokes-grid" aria-label="Jokes list">
+      <!-- Cards are injected here by JavaScript -->
+    </section>
+  </main>
+
+  <!-- Load our JavaScript file at the end so all HTML elements exist first -->
+  <script src="script.js"></script>
+</body>
+</html>

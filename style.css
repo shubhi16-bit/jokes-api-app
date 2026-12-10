@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Jokes — Classic Newspaper Comic Strip Theme
+   Inspired by hand-drawn cartoon panels:
+   - Warm comic-paper backdrop & cardboard-tan accents
+   - Crisp black ink borders & hard offset comic shadows
+   - Speech-bubble cards, comic red & green action colors, hand-lettered type
+   ========================================================================== */
+
+:root {
+  /* Comic Strip Palette (drawn directly from the cartoon strip) */
+  --paper-bg: #f3f0e6;        /* Soft newspaper / comic panel floor */
+  --paper-dot: #e3dfd2;       /* Subtle halftone paper texture dot */
+  --cardboard: #c89f72;       /* Warm tan warehouse wall / shelf tone */
+  --cardboard-light: #e5caa8; /* Soft warm tan highlight */
+  --cardboard-dark: #a67c52;  /* Deeper tan accent */
+  --box-slate: #c3cbd3;       /* Cart & cardboard-box cool grey */
+  --box-slate-light: #e7ecef; /* Light cool grey tint */
+
+  --surface: #ffffff;         /* Speech bubble crisp white */
+  --ink: #161616;             /* Thick black cartoon ink outline & text */
+  --ink-muted: #4b4842;       /* Secondary pencil/ink text */
+
+  /* Character shirt accents */
+  --comic-red: #c92a2a;       /* Red shirt accent */
+  --comic-red-hover: #a61e1e;
+  --comic-green: #1e8740;     /* Green shirt accent */
+  --comic-green-hover: #166c31;
+
+  /* Geometry & comic shadows */
+  --border-ink: 2.5px solid var(--ink);
+  --radius-panel: 12px;
+  --radius-bubble: 18px;
+  --radius-pill: 999px;
+  --shadow-ink: 4px 4px 0 var(--ink);
+  --shadow-ink-sm: 2.5px 2.5px 0 var(--ink);
+  --shadow-ink-hover: 6px 6px 0 var(--ink);
+
+  /* Fonts */
+  --font-display: "Architects Daughter", "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+  --font-body: "Comic Neue", "Comic Sans MS", "Segoe UI", sans-serif;
+}
+
+/* Basic reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.5;
+  /* Subtle vintage comic paper with very light halftone dots */
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Utility class to toggle visibility cleanly from JavaScript */
+.hidden {
+  display: none !important;
+}
+
+/* Centered page container */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ==========================================================================
+   Header — Simple "JOKES" comic banner
+   ========================================================================== */
+
+.site-header {
+  background: var(--cardboard);
+  border-bottom: 3px solid var(--ink);
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 4px 18px;
+  border: var(--border-ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-ink-sm);
+}
+
+/* ==========================================================================
+   Sticky Category Navbar (Horizontally scrollable on small screens)
+   ========================================================================== */
+
+.category-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper-bg);
+  border-bottom: 3px solid var(--ink);
+}
+
+.tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tabs-scroll::-webkit-scrollbar-thumb {
+  background: var(--cardboard-dark);
+  border-radius: var(--radius-pill);
+}
+
+.tab-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn:hover {
+  background: var(--cardboard-light);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.tab-btn:focus-visible {
+  outline: 3px solid var(--comic-red);
+  outline-offset: 2px;
+}
+
+.tab-btn.active {
+  background: var(--comic-green);
+  color: #ffffff;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* ==========================================================================
+   Buttons (Chunky ink-outlined comic buttons)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: var(--border-ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-ink-sm);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--comic-red);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--comic-red-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--box-slate-light);
+}
+
+/* ==========================================================================
+   Main Content & Status Boxes (Loading, Error, Empty)
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  padding-top: 26px;
+  padding-bottom: 48px;
+}
+
+.status-box {
+  max-width: 500px;
+  margin: 28px auto;
+  padding: 28px 24px;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-bubble);
+  box-shadow: var(--shadow-ink);
+  text-align: center;
+}
+
+.status-error {
+  background: #fff3f2;
+}
+
+.status-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-subtext {
+  margin: 0 0 18px;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+/* Loading spinner */
+.spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 14px;
+  border: 4px solid var(--cardboard-light);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Joke Cards Grid — Comic Strip Panels & Speech Bubbles
+   ========================================================================== */
+
+.jokes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.joke-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.joke-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-ink-hover);
+}
+
+.joke-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Numbered aisle sign (like "173" pinned on the shelf in the cartoon!) */
+.joke-id {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper-bg);
+  border: 2px solid var(--ink);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+/* API Flag Badges */
+.badges-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1.8px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.badge-nsfw {
+  background: #f8b4b4;
+}
+
+.badge-religious {
+  background: #dfd3f7;
+}
+
+.badge-political {
+  background: var(--box-slate);
+}
+
+.badge-racist {
+  background: #fca5a5;
+}
+
+.badge-sexist {
+  background: #fbcfe8;
+}
+
+.badge-explicit {
+  background: var(--cardboard-light);
+}
+
+/* Joke Setup (hand-lettered comic speech style) */
+.joke-setup {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Joke Delivery / Punchline — styled like a comic caption/speech bubble */
+.joke-delivery {
+  position: relative;
+  margin: 2px 0 0;
+  padding: 12px 14px;
+  background: var(--box-slate-light);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-bubble);
+  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+  animation: popIn 0.18s ease;
+}
+
+/* Little speech-bubble pointer triangle on the top-left */
+.joke-delivery::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  width: 14px;
+  height: 14px;
+  background: var(--box-slate-light);
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.joke-card-footer {
+  margin-top: auto;
+}
+
+.reveal-btn {
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  background: var(--cardboard-light);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease,
+    background-color 0.15s ease, color 0.15s ease;
+}
+
+.reveal-btn:hover {
+  background: var(--comic-red);
+  color: #ffffff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.reveal-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.reveal-btn.revealed {
+  background: var(--box-slate);
+  color: var(--ink);
+}
+
+.reveal-btn.revealed:hover {
+  background: var(--box-slate-light);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Responsive tweaks for phones
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 12px 0;
+  }
+
+  .site-title {
+    font-size: 1.7rem;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .jokes-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
